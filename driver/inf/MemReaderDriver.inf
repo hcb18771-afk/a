@@ -1,0 +1,54 @@
+;
+; MemReaderDriver.inf
+;
+; INF file for installing the MemReader kernel driver.
+; This driver does not bind to hardware; it is a software-only (root-enumerated)
+; device used for live process memory reading on the local machine.
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %ProviderName%
+CatalogFile = MemReaderDriver.cat
+DriverVer   = 08/17/2026,2.0.0.0
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir          = 13
+MemReaderDriver.CopyFiles = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+MemReaderDriver.sys = 1,,
+
+[Manufacturer]
+%ProviderName% = MemReaderDriver_Install,NTamd64
+
+[MemReaderDriver_Install.NTamd64]
+%DeviceDesc% = MemReaderDriver_Device, Root\MemReader
+
+[MemReaderDriver_Device]
+CopyFiles = MemReaderDriver.CopyFiles
+
+[MemReaderDriver.CopyFiles]
+MemReaderDriver.sys
+
+[MemReaderDriver_Device.Services]
+AddService = MemReader,,MemReaderDriver_Service
+
+[MemReaderDriver_Service]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\MemReaderDriver.sys
+
+[Strings]
+ProviderName = "MemReader Development"
+DeviceDesc   = "MemReader Live Process Memory Driver"
+ServiceDesc  = "MemReader Kernel Driver Service"
+DiskName     = "MemReader Driver Installation Disk"

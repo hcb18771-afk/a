@@ -1,0 +1,11 @@
+{
+    "device": "\\\\.\\MemReader",
+    "output_dir": "C:\\Dumps",
+    "chunk_size": "1MiB",
+    "overwrite": false,
+    "keep_partial": false,
+    "verbose": true,
+    "debug": false,
+    "json_logs": false,
+    "hex_width": 16
+}
